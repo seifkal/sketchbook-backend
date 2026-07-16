@@ -1,19 +1,21 @@
-name: Backend CI
+name: Backend CI/CD
 
 on:
   push:
-    branches:
-      - main
+    branches: [main]
   pull_request:
-    branches:
-      - main
+    branches: [main]
+
+concurrency:
+  group: backend-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 permissions:
   contents: read
 
 jobs:
-  test-and-containerize:
-    name: Test and build Docker image
+  test:
+    name: Test
     runs-on: ubuntu-latest
 
     steps:
@@ -27,8 +29,5 @@ jobs:
           java-version: "21"
           cache: maven
 
-      - name: Run backend tests
-        run: mvn -B test
-
-      - name: Build backend Docker image
-        run: docker build --tag sketchbook-backend:${{ github.sha }} .
+      - name: Verify backend
+        run: mvn -B verify
