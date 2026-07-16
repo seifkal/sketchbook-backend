@@ -1,0 +1,23 @@
+spring:
+  sql:
+    init:
+      mode: always
+      schema-locations: file:./scripts/schema.sql
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: false
+
+jwt:
+  secret: "ofrNn4Jh0nZLz/LOWG1OXE42izeKUyf5KjjDdJlO/ww="
+jwt_expiration: 3600000
+
+cors:
+  allowed-origin: "http://localhost:5173"
+
+aws:
+  accessKeyId: "integration-test"
+  secretKey: "integration-test"
+  s3:
+    bucket: "integration-test"
+  region: "eu-central-1"
