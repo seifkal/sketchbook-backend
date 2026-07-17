@@ -88,6 +88,13 @@ class BackendFlowsIT {
     }
 
     @Test
+    void healthEndpointIsPublicAndReportsUp() throws Exception {
+        mockMvc.perform(get("/actuator/health"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.status").value("UP"));
+    }
+
+    @Test
     void registrationAndLoginPersistUserAndIssueJwtCookie() throws Exception {
         Cookie registrationCookie = register("pixelartist", "artist@example.com");
 
